@@ -84,6 +84,14 @@ STRINGS.SKIN_NAMES.ms_baseball_cap_ninten_halloween = "Tattered Fedora"
 STRINGS.SKIN_DESCRIPTIONS.ms_baseball_cap_ninten_halloween = "Any drab getup isn't complete without its complimentary fedora."
 RegisterInventoryItemAtlas(GLOBAL.resolvefilepath("images/inventoryimages/ms_baseball_cap_ninten_halloween.xml"), "ms_baseball_cap_ninten_halloween.tex")
 
+STRINGS.SKIN_NAMES.ms_gramninten_batter = "The Star Pitcher"
+STRINGS.SKIN_DESCRIPTIONS.ms_gramninten_batter = "The vibrant colors of the Podunk Canaries help players stand out despite the attire's simple design."
+STRINGS.SKIN_QUOTES.ms_gramninten_batter = "\"No one gets past me on my A-game.\""
+
+STRINGS.SKIN_NAMES.ms_gramninten_kenbatter = "The Star Catcher"
+STRINGS.SKIN_DESCRIPTIONS.ms_gramninten_kenbatter = "The vibrant colors of the Podunk Canaries help players stand out despite the attire's simple design. Complimentary catcher padding to boot."
+STRINGS.SKIN_QUOTES.ms_gramninten_kenbatter = "\"Let's get one thing clear: you are all nothing without me.\""
+
 STRINGS.SKIN_NAMES.ms_ninten_batterbg = "Ninten and his Baseball"
 STRINGS.SKIN_DESCRIPTIONS.ms_ninten_batterbg = "Another day of playing his favorite sport awaits..."
 
