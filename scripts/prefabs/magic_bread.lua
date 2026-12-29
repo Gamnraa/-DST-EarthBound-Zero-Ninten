@@ -12,6 +12,8 @@ local function fn_full()
 
     MakeInventoryPhysics(inst)
 
+    inst:AddTag("unsplitbread")
+
     inst.AnimState:SetBank("ground_inhaler_ninten")
     inst.AnimState:SetBuild("ground_inhaler_ninten")
     inst.AnimState:PlayAnimation("idle")
@@ -69,7 +71,8 @@ local function fn_split()
 	inst.inventory.atlasname = "images/inventoryimages/inhaler_ninten.xml"
 	MakeHauntableLaunch(inst)
 
-    inst.otherhalf = nil
+    inst:AddComponent("linkedteleporter")
+    inst.components.linkedteleporter.onteleportfn = inst.Remove
 
     return inst
 end

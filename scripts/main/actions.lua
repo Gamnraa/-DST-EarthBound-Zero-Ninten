@@ -29,20 +29,27 @@ end
 AddComponentAction("INVENTORY", "ninteninhaler", canUseInhaler)
 
 
-local BREAK_BREAD = AddAction(function(act)
+local BREAK_BREAD = AddAction("NINTEN_BREAK_BREAD", "Break Bread", function(act)
     if act.doer then
-        local firsthalf = SpawnPrefab("magic_bread_split")
-        local secondhalf = SpawnPrefab("magic_bread_split")
+        local firsthalf = GLOBAL.SpawnPrefab("magic_bread_split")
+        local secondhalf = GLOBAL.SpawnPrefab("magic_bread_split")
         firsthalf.components.linkedteleporter:LinkToPrefab(secondhalf)
         secondhalf.components.linkedteleporter:LinkToPrefab(firsthalf)
         act.doer.components.inventory:GiveItem(firsthalf, nil, act.doer:GetPosition())
         act.doer.components.inventory:GiveItem(secondhalf, nil, act.doer:GetPosition())
         act.invobject:DoTaskInTime(0, function() act.invobject:Remove() end)
+
+        return true
     end
 end)
+BREAK_BREAD.mount_valid = true
+
+AddStategraphActionHandler("wilson", ActionHandler(GLOBAL.ACTIONS.NINTEN_BREAK_BREAD, "dolongaction"))
+AddStategraphActionHandler("wilson_client", ActionHandler(GLOBAL.ACTIONS.NINTEN_BREAK_BREAD, "dolongaction"))
 
 local function canBreakBread(inst, doer, actions, right)
     if inst:HasTag("unsplitbread") and doer:HasTag("nintencraft") then
-        table.insert(actions.GLOBAL.ACTIONS.NINTEN_BREAK_BREAD)
+        table.insert(actions, GLOBAL.ACTIONS.NINTEN_BREAK_BREAD)
     end
 end
+AddComponentAction("INVENTORY", "inspectable", canBreakBread)

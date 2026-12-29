@@ -17,3 +17,5 @@ function LinkedTeleporter:Teleport(guy)
         self:onteleportfn(self.inst, self.target, guy)
     end
 end
+
+return LinkedTeleporter
