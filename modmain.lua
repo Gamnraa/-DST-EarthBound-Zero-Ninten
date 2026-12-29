@@ -261,6 +261,7 @@ end)
 
 modimport "scripts/baseball_bat_ness_common"
 modimport "scripts/strings"
+modimport "scripts/main/actions"
 
 --Recipes
 local baseball_cap_recipe = AddRecipe("baseball_cap_ninten",
