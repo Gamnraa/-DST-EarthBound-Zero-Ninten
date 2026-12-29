@@ -12,7 +12,8 @@ PrefabFiles = {
 	"counter_fx",
 	"speed_up_fx",
 	"baseball_bat_ness",
-	"baseball_ninten", 
+	"baseball_ninten",
+	"magic_bread"
 }
 
 Assets = {
