@@ -250,37 +250,6 @@ RegisterInventoryItemAtlas(GLOBAL.resolvefilepath("images/inventoryimages/ninten
 RegisterInventoryItemAtlas(GLOBAL.resolvefilepath("images/inventoryimages/baseball_cap_ninten.xml"), "baseball_cap_ninten.tex")
 RegisterInventoryItemAtlas(GLOBAL.resolvefilepath("images/inventoryimages/baseball_ninten.xml"), "baseball_ninten.tex")
 
-
---Inhaler stuff
-AddReplicableComponent("asthma")
-
-local ActionHandler = GLOBAL.ActionHandler
-local USE_INHALER = AddAction("NINTEN_INHALER", "Use Inhaler", function(act)
-	if act.doer then
-		if act.doer.prefab == "gramninten" then
-			if (act.doer.components.asthma.isAsthmaWarning or act.doer.components.asthma.isAsthamaAttack) and act.invobject then
-				return act.invobject.components.ninteninhaler:UseInhaler(act.doer)
-			else act.doer.components.talker:Say("I don't need my inhaler.")
-			end
-		else
-			local line = "I don't need this!"
-			if act.doer.prefab == "wx78" then line = "I HAVE NO USE FOR THIS" end
-			act.doer.components.talker:Say(line)
-		end
-	end
-end)
-
-USE_INHALER.silent_fail = true
-USE_INHALER.mount_valid = true
-
-AddStategraphActionHandler("wilson", ActionHandler(GLOBAL.ACTIONS.NINTEN_INHALER, "dolongaction"))
-AddStategraphActionHandler("wilson_client", ActionHandler(GLOBAL.ACTIONS.NINTEN_INHALER, "dolongaction"))
-
-local function canUseInhaler(inst, doer, actions, right) 
-	table.insert(actions, GLOBAL.ACTIONS.NINTEN_INHALER)
-end
-AddComponentAction("INVENTORY", "ninteninhaler", canUseInhaler)
-
 local asthmaOverlay = require "widgets/asthmaoverlay"
 AddClassPostConstruct("widgets/statusdisplays", function(self)
 	if self.owner.prefab ~= 'gramninten' or TUNING.ASTHMA_THRESHOLD == true or TUNING.SHOW_ASTHMA_OVERLAY == false then
