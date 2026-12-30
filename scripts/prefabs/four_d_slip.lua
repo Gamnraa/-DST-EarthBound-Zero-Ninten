@@ -55,6 +55,17 @@ local function onTimerDone(inst, data)
 	end
 end
 
+local function IsWater(tile)
+	return tile == GROUND.OCEAN_COASTAL or 
+		tile == GROUND.OCEAN_COASTAL_SHORE or 
+		tile == GROUND.OCEAN_SWELL or
+		tile == GROUND.OCEAN_ROUGH or 
+		tile == GROUND.OCEAN_BRINEPOOL or 
+		tile == GROUND.OCEAN_BRINEPOOL_SHORE or 
+		tile == GROUND.OCEAN_WATERLOG or
+		tile == GROUND.OCEAN_HAZARDOUS	
+end
+
 ----------------------------------------
 -- Function that is called when the player successfully performs a 4D Slip
 -- inst - the object instance (The 4D Slip item)
