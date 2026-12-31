@@ -53,3 +53,21 @@ local function canBreakBread(inst, doer, actions, right)
     end
 end
 AddComponentAction("INVENTORY", "inspectable", canBreakBread)
+
+local TELEPORT_BREAD = AddAction("NINTEN_TELEPORT_BREAD", "Teleport", function(act)
+    if act.doer then
+        act.invobject.components.linkedteleporter:Teleport(act.doer)
+        return true
+    end 
+end)
+TELEPORT_BREAD.mount_valid = true
+
+AddStategraphActionHandler("wilson", ActionHandler(GLOBAL.ACTIONS.NINTEN_TELEPORT_BREAD, "doshortaction"))
+AddStategraphActionHandler("wilson_client", ActionHandler(GLOBAL.ACTIONS.NINTEN_TELEPORT_BREAD, "doshortaction"))
+
+local function canTeleportBread(inst, doer, actions, right)
+    if inst.components.linkedteleporter and inst.components.linkedteleporter:CanTeleport() then
+        table.insert(actions, GLOBAL.ACTIONS.NINTEN_TELEPORT_BREAD)
+    end
+end
+AddComponentAction("INVENTORY", "linkedteleporter", canTeleportBread)

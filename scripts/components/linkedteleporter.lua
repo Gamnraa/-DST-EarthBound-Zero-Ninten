@@ -1,4 +1,5 @@
 local LinkedTeleporter = Class(function(self, inst, target)
+    self.inst = inst
     self.target = target
     self.onteleportfn = nil
 end)
@@ -8,13 +9,14 @@ function LinkedTeleporter:LinkToPrefab(other)
 end
 
 function LinkedTeleporter:CanTeleport()
-    return self.target and self.target:IsValid() and self.inst.Transform:GetPosition() ~= self.target.Transform:GetPosition()
+    return self.target and self.target:IsValid() and self.inst:GetPosition() ~= self.target:GetPosition()
 end
 
 function LinkedTeleporter:Teleport(guy)
-    guy.Transform:SetPosition(self.target:GetPosition())
+    local pos = self.target:GetPosition()
+    guy.Transform:SetPosition(pos.x, pos.y, pos.z)
     if self.onteleportfn then
-        self:onteleportfn(self.inst, self.target, guy)
+        self.onteleportfn(self.inst, self.target, guy)
     end
 end
 
