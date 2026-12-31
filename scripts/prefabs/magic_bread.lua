@@ -72,7 +72,10 @@ local function fn_split()
 	MakeHauntableLaunch(inst)
 
     inst:AddComponent("linkedteleporter")
-    inst.components.linkedteleporter.onteleportfn = inst.Remove
+    inst.components.linkedteleporter.onteleportfn = function(inst)
+        inst.components.linkedteleporter.target:Remove()
+        inst:Remove()
+    end
 
     return inst
 end
